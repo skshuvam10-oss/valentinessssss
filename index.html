@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Surprise 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #c52263;
+    }
+    .page {
+      display: none;
+      padding: 20px;
+      min-height: 100vh;
+      background: #dd4da3;
+    }
+    .active { display: block; }
+    h1 { color: #dfd8da; }
+    h2 { color: rgb(241, 232, 233); }
+    p  { color: #000000; }
+    button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff6699;
+      color: rgb(240, 237, 237);
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .countdown { font-size: 14px; color: #f8f1f1; }
+    .footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #d6336c;
+      color: white;
+      padding: 10px;
+    }
+    
+    .back-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #d6336c;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+    @media (max-width: 600px) {
+      button { width: 90%; font-size: 16px; }
+      img { width: 150px; height: 150px; }
+    }
+
+    /* Falling emojis */
+    .emoji {
+      position: fixed;
+      top: -100px;
+      font-size: 40px;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Overlay blur effect */
+    #overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    /* Lock screen box */
+    #lock-screen {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #display {
+      height: 40px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 20px;
+      line-height: 40px;
+      letter-spacing: 5px;
+    }
+
+    #keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      justify-content: center;
+    }
+
+    #keypad button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      background: #ff69b4;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 10px;
+      color: red;
+      font-weight: bold;
+    }
+
+    /* Hide main page until unlocked */
+    #main-page {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Front Page -->
+  <div id="front" class="page active">
+    <h1>💝 Happy Valentines Day My Lovee💝</h1>
+    <button onclick="showPage('main')">Enter ➡️</button>
+  </div>
+
+  <!-- Password overlay (lock screen) -->
+  <div id="overlay">
+    <div id="lock-screen">
+      <div id="display"></div>
+      <div id="keypad">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>0</button>
+        <button>Erase</button>
+        <button>Enter</button>
+      </div>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <!-- Main Page -->
+  <div id="main" class="page">
+    <h2> Something Cute Only For You Babe 💕</h2>
+    <button onclick="showPage('memories')" id="memoriesBtn">Memories 📸</button>
+    <div id="buttons"></div>
+  </div>
+
+  <!-- Memories Page -->
+  <div id="memories" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>Memories 📸</h2>
+    <p> We have a lot but not a lot of memories... But anything we did, experienced, and everything about us will remain in our brain forever. </p>
+    <p>The day we saw eachother for the first time in our life (2081-12-07). This is my veryy veryy best day of my life.. I never thought that the girl i saw today is going to be my valentine, my first love, my first relation, my first kissed girl, my first huged girl, and manymore.
+      The God knows what to do and what not to do.. I just saw you for the first time and thought what if she will be my first Girlfriend? and boommmm, God makes my wish true.. He knows everything.. He knows i loved her at first sight. He knows if he didnt make us together then both of us will regret of something, Cause we both loved eachother at first sight.</p>
+    <p>All the exam days passes soo quickly and we cant even ask each other our names..I just say "oee yesko answer dekhauna" & tmle malai ans dekhau thiyau.. ani vantheu"oee sareu? sakyo ? xito saraa!! sir aunu hunxa!" wowww yr. that time was soo beautiful, i forgot every exam tensions, family tensions and everything just because i saw you.. At home, at exam everywhere i just think about you. you made me fall in love with you soo badly and soo quickly.. </p>
+    <p>After that i search for your social media accounts at the end of the exam. But she the gods plan. I found your pfp picture account on facebook without even asking your name and id. Just by the help of the name i saw in the attendence paper in exam hall , I tried my best to find your account and just to talk with you, And i got succeed..  </p>
+    <p>After i send you the req you accepted after some time. And our First convo started... My first messege "Hello" and your rep "hiii" . This hello and hii messege has been soo long now...  </p>
+    <p>We talked for soo long after that day, daily talks, daily sending reels, flirting with eachother, laughing together, saying everything with eachother without even being in a relationship.</p>
+    <p>After talking from a month, finally that day came when we begin our beatiful journey. The day i was going to my bratabanda, that time at "7:42" you said "euta kura clear garxu timi sanga" and at "7:44" you finally expressed your feelings. It was like a miracle for me.. I was too happy, and wanted to meet you immediately. I was soo happyy after reading that messege from you, from my crushh. This was the best moent of my life... </p>
+    <p>After that we talked too muchh, we text eachother daily, morning, afternoon, evening, night everytime. from good morning babe to good night babe. And it is still continue. </p>
+    <p>Its been almost 10 month we started talking, And almost 9 months in relationship</p>
+    <p>I never want too leave you, i dreamed everything with you, my every future plan is based on you, i never disrespect you till we met. i always loved you from my heart and i will love you forever.. my love will never fade. I cant even imagine my day without your sweet good morning babee❤️😘 text. This text controls my mood.. More the letter, more i am happy.😊 </p>
+    <p>I hope this relaton will be stronger and cute for forever. I hope we will end up marry eachother and live our happy life together. Hope this fights, missunderstandings, anger, trust will not bring us to say good bye/ break up. Hope this all problem will end time by time. </p>
+    <p> I will never break your trust sanuu😊 and you also dont..I want to live my entire life with you babee❤️😘. </p>
+    <p>I Love Youu sooooooo Muchhhhhh meroooo pyariiiii saniiiii❤️❤️, dheraii dheraii maya xa timilai mero babee❤️😘. Sadhai khusi rahanu, dherai pragati garnu haii babee❤️😘</p>
+    <div class="photo-grid">
+      <div class="photo-slot"><img src="Photo5.jpg" alt="Her" width="500" height="600"></div> 
+      <div class="photo-slot"><img src="Photo6.jpg" alt="Her" width="500" height="500"></div>
+     
+      <div class="photo-slot"><img src="Photo7.jpg" alt="Her" width="500" height="500"></div>
+      <div class="photo-slot"><img src="Photo8.jpg" alt="Her" width="500" height="500"></div>
+    </div>
+  </div>
+
+  <!-- Rose Day -->
+  <div id="rose" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>🌹 Rose Day</h2>
+    <p>Happy Rose Day! Roses have always been a symbol of love, care, and beauty. Each rose carries a message—whether it’s red for love, yellow for friendship, pink for admiration, or white for peace. No matter the color, every rose reminds us of the importance of sharing kindness and affection with the people who matter most.
+Just like a rose, life is made up of many layers. The petals are soft and gentle, reminding us of the happy moments we share. The fragrance is like the sweet memories that stay with us forever. And yes, even the thorns have meaning—they remind us that challenges are part of life, but they also make us stronger and help us value the good times even more.
+On this Rose Day, I want to give you a rose not just as a flower, but as a symbol of my feelings. You are the rose in my garden of life—the one who brings color to my days, fragrance to my moments, and joy to my heart. Just as a rose blooms brighter when cared for, I hope our bond grows stronger with love, trust, and understanding.
+May this day fill your heart with happiness and remind you how special you are. Roses may fade with time, but the emotions they carry remain forever. So today, I send you not just a rose, but all the love, warmth, and positivity it represents.
+Happy Rose Day once again—may your life always bloom with love and endless smiles. 🌹✨
+
+Would you like me to make this even more romantic and poetic (for a partner) or more friendly and cheerful (for a best friend)?
+</p>
+    <div class="photo-slot"><img src="rose1.jpg" alt="Photo slot" width="800" height="500"></div>
+    <div class="photo-slot"><img src="rose2.jpg" alt="Photo slot" width="800" height="500"></div>
+  </div>
+
+  <!-- Propose Day -->
+  <div id="propose" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>💍 Propose Day</h2>
+    <p>Happy Propose Day! 🌸
+From the moment you entered my life, everything started to feel more colorful and meaningful. You are not just someone special—you are the reason behind my smile, my peace, and my dreams. Without you, mero din ekdam अधुरो जस्तो लाग्छ, but with you, sabai kura पूर्ण हुन्छ। ❤️</p>
+    
+    <p>Every rose, every sunset, every little thing reminds me of you. Life feels brighter when you are around. म तिमीलाई हरेक दिन सम्झन्छु, हरेक पलमा तिमीलाई मिस गर्छु, अनि भविष्यमा तिमी सँगै रहन चाहन्छु। 🌹✨</p>
+
+    <p>I don’t need big promises, I just want to hold your hand and walk together through every happiness and every challenge. तिमी मेरो संसार हौ, मेरो साथी हौ, अनि मेरो सबैभन्दा ठूलो शक्ति हौ। 🌍💫</p>
+   
+    <p>So today, on this special day, I want to ask from the bottom of my heart… Will you be mine forever? 💕
+Because for me, love is not just a word—it’s you.</p>
+
+    <p>At last, I just want to say… म तिमीलाई माया गर्छु ❤️</p>
+
+    <div class="photo-slot"><img src="propose1.jpg" alt="Photo slot"></div>
+    <div class="photo-slot"><img src="propose2.jpg" alt="Photo slot"></div>
+  </div>
+
+  <!-- Chocolate Day -->
+  <div id="chocolate" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>🍫 Chocolate Day</h2>
+    <p>Happy chocolate day! 🌸</p>
+    <p>Just like chocolate, you make my life sweet and full of happiness. Every moment with you feels like the best treat. Without you, mero din ekदम फिका जस्तो लाग्छ, but with you, sabai kura मिठासले भरिन्छ। ❤️</p>
+    <p>Chocolate melts in the mouth, but your love melts straight into my heart. म तिमीलाई हरेक दिन सम्झन्छु, अनि तिमी सँग बिताएको हरेक पल मेरो लागि सबैभन्दा मिठो उपहार हो। 🌹✨</p>
+    <p>On this Chocolate Day, I want to give you not just chocolates, but all the sweetness of my love. तिमी मेरो जीवनको सबैभन्दा सुन्दर हिस्सा हौ, अनि म तिमीलाई सधैं माया गर्नेछु। 💕</p>
+    <p>You are just like a chocolate, sweat! ❤️🍫</p>
+    <div class="photo-slot"><img src="choco1.jpg" alt="Photo slot"></div>
+    <div class="photo-slot"><img src="choco2.jpg" alt="Photo slot"></div>
+  </div>
+
+  <!-- Teddy Day -->
+  <div id="teddy" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>🧸 Teddy Day</h2>
+    <p>Happy Teddy Day 🧸</p>
+    <p>Just like a teddy bear, you bring me comfort, warmth, and endless happiness. Whenever I think of you, I feel safe and loved. Without you, mero din ekदम खाली जस्तो लाग्छ, but with you, sabai kura मिठो अनि रमाइलो हुन्छ। ❤️
+</p>
+    <p>A teddy is soft, caring, and always there to hug… exactly like you are in my life. म तिमीलाई हरेक दिन सम्झन्छु, अनि तिमी सँग बिताएको हरेक पल मेरो लागि सबैभन्दा प्यारा उपहार हो। 🌹✨
+</p>
+    <p>On this Teddy Day, I don’t just want to give you a teddy, I want to promise that I’ll always be your teddy—standing by your side, giving you love, care, and endless hugs. तिमी मेरो संसार हौ, मेरो खुशी हौ, अनि मेरो सबैभन्दा ठूलो माया हौ। 🌍💫
+</p>
+    <div class="photo-slot"><img src="teddy2.jpg" alt="Photo slot"></div>
+    <div class="photo-slot"><img src="teddy1.jpg" alt="Photo slot"></div>
+  </div>
+
+  <!-- Promise Day -->
+  <div id="promise" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>🤝 Promise Day</h2>
+    <p>Happy Promise Day 🤝</p>
+    <p>Today I want to make some simple but true promises to you. You are the most special person in my life, and without you, mero din अधुरो जस्तो लाग्छ। With you, sabai kura meaningful अनि रमाइलो हुन्छ। ❤️</p>
+    <p>I promise to always stand by your side in every happiness and every struggle. म तिमीलाई सधैं सम्मान गर्नेछु, हेरचाह गर्नेछु, अनि कहिल्यै तिमीलाई एक्लो महसुस हुन दिनेछैन। 🌹✨</p>
+    <p>I promise to listen to you, to support you, and to love you endlessly. तिमी मेरो संसार हौ, मेरो खुशी हौ, अनि मेरो भविष्य पनि तिमी सँगै छ। 🌍💫</p>
+    <p>On this Promise Day, I give you my word that my love will never fade. No matter what life brings, म तिमीलाई माया गर्छु—आज, भोलि, अनि सधैं। 💕</p>
+    <div class="photo-slot"><img src="promise1.jpg" alt="Photo slot" width="500" height="400"></div>
+    <div class="photo-slot"><img src="promise2.jpg" alt="Photo slot" width="500" height="400"></div>
+  </div>
+
+    <!-- Hug Day -->
+  <div id="hug" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>🤗 Hug Day</h2>
+    <p>Happy Hug Day 🤗</p>
+    <p>A hug is the simplest way to say “I’m here for you.” Whenever I hug you, I feel safe, loved, and complete. Without you, mero din अधुरो जस्तो लाग्छ, but with you, sabai kura meaningful हुन्छ। ❤️</p>
+    <p>On this Hug Day, I promise to give you endless hugs—not just today, but every day. Because तिमी मेरो संसार हौ, मेरो खुशी हौ। 🫂💕</p>
+    <p>I want to Hug you soo badly babee....</p>
+    <div class="photo-slot"><img src="hug1.jpg" alt="Photo slot" width="500" height="400"></div>
+    <div class="photo-slot"><img src="hug2.jpg" alt="Photo slot" width="500" height="400"></div>
+  </div>
+
+  <!-- Kiss Day -->
+  <div id="kiss" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>💋 Kiss Day</h2>
+    <p>Happy Kiss Day💋</p>
+    <p>A kiss is not just about love—it’s about trust, care, and the bond we share. With you, every kiss feels like a promise of forever. तिमी बिना मेरो जीवन फिका जस्तो लाग्छ, तर तिमी सँग हुँदा हरेक पल मिठो अनि रमाइलो हुन्छ। 🌸✨</p>
+    <p>On this Kiss Day, I just want to say—my love for you will never fade. तिमी मेरो जीवनको सबैभन्दा सुन्दर हिस्सा हौ। 💋💕</p>
+    <p>Lets do a kissss like no one did? hmm hmm....</p>
+    <div class="photo-slot"><img src="kiss1.jpg" alt="Photo slot"></div>
+    <div class="photo-slot"><img src="kiss2.jpg" alt="Photo slot"></div>
+  </div>
+
+  <!-- Valentine’s Day -->
+  <div id="valentine" class="page">
+    <button class="back-btn" onclick="showPage('main')">⬅️ Back</button>
+    <h2>❤️ Valentine’s Day</h2>
+    <p>Happy Valentine’s Day my love ❤️ You are my forever Valentine 💕</p>
+    <p>This whole week has been about celebrating love, but today is the most special of all. You are not just my Valentine—you are my world. Without you, mero din अधुरो हुन्छ, but with you, sabai kura पूर्ण हुन्छ। 🌹✨</p>
+    <p>I don’t need big promises, I just want to say—म तिमीलाई सधैं सम्मान गर्नेछु, हेरचाह गर्नेछु, अनि भविष्यमा तिमी सँगै रहन चाहन्छु। 💕</p>
+    <p>On this Valentine’s Day, I give you my heart, my soul, and my forever. तिमी मेरो संसार हौ, मेरो खुशी हौ, अनि मेरो भविष्य पनि तिमी सँगै छ। 🌍💫</p>
+    <div class="photo-slot"><img src="valen1.jpg" alt="Photo slot"></div>
+    <div class="photo-slot"><img src="valen2.jpg" alt="Photo slot"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <marquee behavior="alternate" direction="left">
+      💖 By your love Shuvam 💖 💖 By your love Shuvam 💖 💖 By your love Shuvam 💖 💖 By your love Shuvam 💖
+    </marquee>
+  </div>
+
+  <script>
+    const days = [
+      {id:'rose', name:'🌹 Rose Day', date:'2026-02-07'},
+      {id:'propose', name:'💍 Propose Day', date:'2026-02-08'},
+      {id:'chocolate', name:'🍫 Chocolate Day', date:'2026-02-09'},
+      {id:'teddy', name:'🧸 Teddy Day', date:'2026-02-10'},
+      {id:'promise', name:'🤝 Promise Day', date:'2026-02-11'},
+      {id:'hug', name:'🤗 Hug Day', date:'2026-02-12'},
+      {id:'kiss', name:'💋 Kiss Day', date:'2026-02-13'},
+      {id:'valentine', name:'❤️ Valentine’s Day', date:'2026-02-14'}
+    ];
+
+    function updateCountdowns(){
+      const container = document.getElementById('buttons');
+      container.innerHTML = '';
+      const now = new Date();
+      days.forEach(day=>{
+        const target = new Date(day.date+"T00:00:00+05:45"); // Nepali time
+        const diff = target - now;
+        let countdownText = '';
+        let unlocked = false;
+        if(diff > 0){
+          const daysLeft = Math.floor(diff/(1000*60*60*24));
+          const hoursLeft = Math.floor((diff/(1000*60*60))%24);
+          const minsLeft = Math.floor((diff/(1000*60))%60);
+          countdownText = `${daysLeft}d ${hoursLeft}h ${minsLeft}m left`;
+        } else {
+          countdownText = "Unlocked 🎉";
+          unlocked = true;
+        }
+
+        
+
+        const btn = document.createElement('button');
+        btn.innerText = day.name;
+        btn.disabled = !unlocked;
+        if(unlocked){
+          btn.onclick = ()=>showPage(day.id);
+        }
+
+        const cd = document.createElement('div');
+        cd.className = 'countdown';
+        cd.innerText = countdownText;
+
+        container.appendChild(btn);
+        container.appendChild(cd);
+      });
+    }
+
+    setInterval(updateCountdowns, 1000);
+    updateCountdowns();
+
+    // Emoji background
+    function clearEmojis() {
+      document.querySelectorAll(".emoji").forEach(e => e.remove());
+    }
+    function createEmojis(symbol) {
+      clearEmojis();
+      for (let i = 0; i < 30; i++) {
+        let emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = symbol;
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(emoji);
+      }
+    }
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.getElementById(pageId).style.display = 'block';
+
+      if (pageId === 'rose') createEmojis("🌹");
+      else if (pageId === 'teddy') createEmojis("🧸");
+      else if (pageId === 'chocolate') createEmojis("🍫");
+      else if (pageId === 'kiss') createEmojis("💋");
+      else if (pageId === 'valentine') createEmojis("❤️");
+      else createEmojis("🌸");
+    }
+
+    const display = document.getElementById("display");
+    const keypad = document.getElementById("keypad");
+    const message = document.getElementById("message");
+    const overlay = document.getElementById("overlay");
+    const mainPage = document.getElementById("main");
+    const frontPage = document.getElementById("front");
+
+    let input = "";
+    const password = "1127";
+
+    keypad.addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") {
+        const value = e.target.textContent;
+
+        if (value === "Erase") {
+          input = input.slice(0, -1);
+        } else if (value === "Enter") {
+          if (input === password) {
+            overlay.style.display = "none";
+            mainPage.style.display = "block";
+            frontPage.style.display = "none";
+          } else {
+            message.textContent = "Wrong password";
+            input = "";
+            display.textContent = "";
+          }
+        } else {
+          input += value;
+        }
+
+        display.textContent = input;
+      }
+    });
+  </script>
+</body>
+</html>
